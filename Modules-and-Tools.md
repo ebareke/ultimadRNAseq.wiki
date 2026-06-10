@@ -12,13 +12,14 @@
 | QC | pycoQC | `pycoqc.nf` | biocontainers |
 | Alignment | Minimap2 (+samtools) | `minimap2_align.nf` | mulled biocontainer |
 | Quantification | Salmon | `salmon_quant.nf` | biocontainers |
+| Quantification | NanoCount (opt-in) | `nanocount.nf` (+ `minimap2_nanocount.nf`) | biocontainers |
 | m6A | m6anet | `m6anet.nf` | biocontainers |
 | Comparative mod | Nanocompore | `nanocompore_collapse.nf`, `nanocompore_sampcomp.nf` | biocontainers |
 | Error-based mod | ELIGOS | `eligos_pairdiff.nf` | `piroonj/eligos2` |
 | Stoichiometry | nanoRMS | `nanorms.nf` | custom (`containers/nanorms`) |
 | Poly(A) | nanopolish polya | `nanopolish_polya.nf` | biocontainers |
 | Poly(A)/(U) | tailfindr | `tailfindr.nf` | custom (`containers/tailfindr`) |
-| De novo | RATTLE | `rattle.nf` | custom (`containers/rattle`) |
+| De novo | RATTLE | `rattle.nf` | biocontainers |
 | De novo | StringTie2 | `stringtie2.nf` | biocontainers |
 | De novo | gffread / gffcompare | `gffread.nf`, `gffcompare.nf` | biocontainers |
 | Report | MultiQC | `multiqc.nf` | biocontainers |

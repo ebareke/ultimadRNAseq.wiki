@@ -1,13 +1,13 @@
 # Containers
 
 Most tools use **biocontainers** referenced directly in each module — nothing to
-do. Three tools have no Bioconda recipe and ship as buildable images under
-`containers/`: **RATTLE**, **tailfindr**, **nanoRMS**. ELIGOS uses the author's
-image `piroonj/eligos2`.
+do (including **RATTLE**, which is on Bioconda). Two tools have no Bioconda
+recipe and ship as buildable images under `containers/`: **tailfindr** and
+**nanoRMS**. ELIGOS uses the author's image `piroonj/eligos2`.
 
 ## Build & push (automated — recommended)
 
-A GitHub Actions workflow builds and pushes all three to Docker Hub. Add two
+A GitHub Actions workflow builds and pushes both to Docker Hub. Add two
 repository secrets (Settings ▸ Secrets and variables ▸ Actions):
 
 | Secret | Value |
@@ -27,20 +27,30 @@ export DOCKERHUB_TOKEN=<your-token>      # export; never paste into a file
 ```
 
 Pin upstream refs for reproducibility:
-`RATTLE_REF=<sha> TAILFINDR_REF=<tag> NANORMS_REF=<sha> ./containers/build_and_push.sh`
+`TAILFINDR_REF=<tag> NANORMS_REF=<sha> ./containers/build_and_push.sh`
 
 ## Apptainer (HPC)
 
-Nextflow pulls these Docker images automatically under `-profile apptainer`.
-Pre-build SIFs if you prefer:
+Bioconda tools use Galaxy-depot Singularity images directly under `-profile
+apptainer`/`hpc`. For the custom tools, the **`Apptainer images (HPC)`**
+workflow (`.github/workflows/apptainer.yml`) builds SIFs on GitHub, smoke-tests
+each under Apptainer, and publishes them to **GHCR**:
 
 ```bash
-apptainer build rattle_1.0.sif docker://ebareke/rattle:1.0
+apptainer pull oras://ghcr.io/ebareke/tailfindr-apptainer:1.4   # pre-seed HPC cache
 ```
+
+Or build a SIF yourself from the Docker image:
+
+```bash
+apptainer build tailfindr_1.4.sif docker://ebareke/tailfindr:1.4
+```
+
+See [[HPC]] for the full HPC/Apptainer guide.
 
 ## Production pinning
 
 Once pushed, replace the tag with an immutable digest in the module:
-`container 'docker.io/ebareke/rattle@sha256:<digest>'`.
+`container 'docker.io/ebareke/tailfindr@sha256:<digest>'`.
 
 Full detail: `docs/containers.md`.
